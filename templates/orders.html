@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Заказы - Шарм</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background-color: #f9f9f9; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        table { width: 100%; border-collapse: collapse; background: white; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .btn { padding: 8px 15px; text-decoration: none; color: white; background-color: #d4af37; border-radius: 4px; border: none; cursor: pointer; }
+        .btn-view { background-color: #333; }
+        h1 { margin: 0; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Заказы на сегодня</h1>
+        <a href="/create_order" class="btn">Заявка</a>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Сотрудник</th>
+                <th>Должность</th>
+                <th>Записей</th>
+                <th>Действие</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for emp in employees %}
+            <tr>
+                <td>{{ emp.LastName }} {{ emp.FirstName }}</td>
+                <td>{{ emp.PositionName }}</td>
+                <td>{{ emp.OrderCount }}</td>
+                <td><a href="/orders/{{ emp.Id }}" class="btn btn-view">Посмотреть</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

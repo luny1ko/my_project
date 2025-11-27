@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Новая заявка</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; display: flex; justify-content: center; }
+        form { background: white; padding: 20px; border: 1px solid #ccc; width: 400px; }
+        label { display: block; margin-top: 10px; }
+        select, input { width: 100%; padding: 8px; margin-top: 5px; }
+        .buttons { margin-top: 20px; display: flex; justify-content: space-between; }
+        .btn { padding: 10px 20px; border: none; cursor: pointer; color: white; }
+        .btn-save { background-color: #d4af37; }
+        .btn-cancel { background-color: #ccc; color: black; text-decoration: none; text-align: center; display: inline-block; padding: 10px 20px; font-size: 13.33px; }
+    </style>
+</head>
+<body>
+    <form method="post" action="/create_order">
+        <h2>Оформление заявки</h2>
+
+        <label>Клиент:</label>
+        <select name="client_id" required>
+            {% for c in clients %}
+                <option value="{{ c.Id }}">{{ c.LastName }} {{ c.FirstName }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Услуга:</label>
+        <select name="service_id" required>
+            {% for s in services %}
+                <option value="{{ s.Id }}">{{ s.Name }} ({{ s.Price }} руб.)</option>
+            {% endfor %}
+        </select>
+
+        <label>Мастер:</label>
+        <select name="employee_id" required>
+            {% for e in employees %}
+                <option value="{{ e.Id }}">{{ e.LastName }} {{ e.FirstName }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Дата (ГГГГ-ММ-ДД):</label>
+        <input type="date" name="date_str" value="{{ today }}" required>
+
+        <div class="buttons">
+            <button type="submit" class="btn btn-save">Записаться</button>
+            <a href="/orders" class="btn-cancel">Отмена</a>
+        </div>
+    </form>
+</body>
+</html>

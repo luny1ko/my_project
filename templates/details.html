@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Записи клиента</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        .btn-back { display: inline-block; margin-top: 20px; padding: 10px 20px; background-color: #ccc; color: black; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <h2>Записи к сотруднику</h2>
+    <p>Дата: {{ today }}</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Время/Дата</th>
+                <th>Клиент</th>
+                <th>Услуга</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in orders %}
+            <tr>
+                <td>{{ order.Date }}</td>
+                <td>{{ order.ClientName }}</td>
+                <td>{{ order.ServiceName }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="/orders" class="btn-back">Назад</a>
+</body>
+</html>
