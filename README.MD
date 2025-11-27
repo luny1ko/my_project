@@ -1,4 +1,7 @@
+
 pip install fastapi uvicorn jinja2 python-multipart psycopg2-binary
+
+uvicorn main:app --reload --host 127.0.0.1 --port 8000 
 
 ЕСЛИ НГЕ БУДЕТ СОЗДАВАТЬСЯ ЗАКАЗ ТО В ПОСТГРЕ ВВЕСТИ ЭТО:
 -- Обновляем счетчик для таблицы Order
